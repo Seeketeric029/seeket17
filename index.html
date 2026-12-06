@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seeket stores — Buy Data Bundles</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #0f172a;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --mtn: #ffcc00;
+      --mtn-text: #111827;
+      --telecel: #e60000;
+      --at-big: #4f46e5;
+      --danger: #ef4444;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    .brand p { font-size: 12px; color: #94a3b8; }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-dark { background: #1e293b; color: #fff; border: 1px solid #334155; }
+    .btn-dark:hover { background: #334155; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #065f46 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 25px; line-height: 1.25; margin-bottom: 8px; }
+    .hero p { color: #d1fae5; font-size: 14px; margin-bottom: 16px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #ecfdf5;
+    }
+    .trust-pill {
+      background: rgba(255,255,255,0.1);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .hero-card p { font-size: 12.5px; color: #e2e8f0; margin-bottom: 12px; }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .network-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active[data-net="ALL"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.active[data-net="MTN"] { background: var(--mtn); color: var(--mtn-text); border-color: #eab308; }
+    .tab-btn.active[data-net="TELECEL"] { background: var(--telecel); color: #fff; border-color: var(--telecel); }
+    .tab-btn.active[data-net="AT-BIGTIME"] { background: var(--at-big); color: #fff; border-color: var(--at-big); }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      background: #fff;
+      min-width: 220px;
+    }
+
+    /* Bundle Grid */
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .bundle-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .bundle-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+    }
+    .net-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .net-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .net-MTN { background: var(--mtn); color: var(--mtn-text); }
+    .net-TELECEL { background: var(--telecel); color: #fff; }
+    .net-AT-BIGTIME { background: var(--at-big); color: #fff; }
+
+    .tag-pop {
+      font-size: 11px;
+      font-weight: 700;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .bundle-size {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .bundle-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .bundle-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 12px;
+    }
+
+    /* Dashboard & Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title { font-size: 17px; font-weight: 700; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .stat-highlight { border-left: 4px solid var(--accent); background: #f0fdf4; }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .admin-tab {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .form-group input[readonly] {
+      background: #f3f4f6;
+      color: #4b5563;
+      cursor: not-allowed;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: #f9fafb;
+      color: #4b5563;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .status-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-delivered { background: #d1fae5; color: #065f46; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      border: none;
+      background: #f3f4f6;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .warn-box {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+    .lock-badge {
+      display: inline-block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 30px;
+      padding: 16px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <h1>Seeket stores</h1>
+          <p>MTN • TELECEL • AT - BigTime Non-Expiry Bundles</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="switchMode('store')">🛒 Storefront</button>
+        <button class="btn btn-dark" onclick="openAdminAccess()">📊 Agent Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER STOREFRONT ==================== -->
+  <main id="storeView" class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-badge">⚡ Instant Delivery • 1–30 Mins</span>
+        <h2>Buy Data Bundles — Fast, Safe & Non-Expiry</h2>
+        <p>We offer Afa bundle registrations for calls only, airtime purchase on all networks and data bundles for all networks. No account needed. Pay securely via Paystack.</p>
+        <div class="trust-row">
+          <span class="trust-pill">✅ 1min – 30mins Delivery</span>
+          <span class="trust-pill">🔒 Pay via Paystack</span>
+          <span class="trust-pill">🕒 24/7 Available</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Official TPL Store & Support</h3>
+        <p>Pay directly on our verified TPL Stores checkout or reach us on WhatsApp for AFA registrations, airtime, and bulk orders.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://tplstores.com/store/nabx029" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1;">Open TPL Store ↗</a>
+          <button class="btn btn-outline" onclick="contactOwnerWhatsApp()" style="flex:1;">💬 Contact Owner</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="network-tabs" id="networkTabs">
+        <button class="tab-btn active" data-net="ALL" onclick="filterNetwork('ALL')">All (20)</button>
+        <button class="tab-btn" data-net="MTN" onclick="filterNetwork('MTN')">MTN (12)</button>
+        <button class="tab-btn" data-net="TELECEL" onclick="filterNetwork('TELECEL')">TELECEL (5)</button>
+        <button class="tab-btn" data-net="AT-BIGTIME" onclick="filterNetwork('AT-BIGTIME')">AT - BigTime (3)</button>
+      </div>
+      <input type="text" id="bundleSearch" class="search-input" placeholder="Search size e.g. 5 GB, 10 GB..." oninput="renderStoreBundles()" />
+    </div>
+
+    <div id="bundleGrid" class="bundle-grid"></div>
+  </main>
+
+  <!-- ==================== OWNER / AGENT DASHBOARD ==================== -->
+  <section id="adminView" class="container hidden">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Today's Sales Revenue</div>
+        <div class="stat-value" id="statTodayRev">GHS 0.00</div>
+        <div class="stat-sub" id="statTodayProfit">Profit: GHS 0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Sales Revenue</div>
+        <div class="stat-value" id="statTotalRev">GHS 0.00</div>
+        <div class="stat-sub" id="statTotalOrders">0 total orders</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Net Profit Earned</div>
+        <div class="stat-value" id="statTotalProfit">GHS 0.00</div>
+        <div class="stat-sub" id="statWithdrawn">Withdrawn: GHS 0.00</div>
+      </div>
+      <div class="stat-card stat-highlight">
+        <div class="stat-label">Available Profit for MoMo</div>
+        <div class="stat-value" id="statAvailableProfit" style="color:#065f46;">GHS 0.00</div>
+        <div class="stat-sub">Ready to withdraw</div>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="sales" onclick="switchAdminTab('sales')">📒 Sales Records</button>
+      <button class="admin-tab" data-tab="withdrawals" onclick="switchAdminTab('withdrawals')">📲 MoMo Withdrawals</button>
+      <button class="admin-tab" data-tab="costs" onclick="switchAdminTab('costs')">🔒 Locked Prices & Your Costs</button>
+      <button class="admin-tab" data-tab="marketing" onclick="switchAdminTab('marketing')">📣 WhatsApp Promo</button>
+      <button class="admin-tab" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ Settings & Backup</button>
+    </div>
+
+    <!-- TAB 1: SALES RECORDS -->
+    <div id="tab-sales">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">➕ Log New Sale (Selling Prices Locked to TPL Link)</div>
+          <span class="lock-badge">🔒 Link Prices Locked</span>
+        </div>
+        <form onsubmit="handleAddSale(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Bundle Package (Locked)</label>
+              <select id="saleBundleSelect" required onchange="prefillSalePrices()"></select>
+            </div>
+            <div class="form-group">
+              <label>Customer Phone Number</label>
+              <input type="tel" id="salePhone" placeholder="e.g. 0241234567" required />
+            </div>
+            <div class="form-group">
+              <label>Locked Selling Price (GHS)</label>
+              <input type="number" step="0.01" id="salePrice" readonly />
+            </div>
+            <div class="form-group">
+              <label>Your Wholesale Cost (GHS)</label>
+              <input type="number" step="0.01" min="0" id="saleCost" required />
+            </div>
+            <div class="form-group">
+              <label>Payment Channel</label>
+              <select id="saleChannel">
+                <option value="TPL Store (Paystack)">TPL Store (Paystack)</option>
+                <option value="MTN MoMo Direct">MTN MoMo Direct</option>
+                <option value="Telecel Cash">Telecel Cash</option>
+                <option value="AT Money">AT Money</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Order Status</label>
+              <select id="saleStatus">
+                <option value="Delivered">Delivered</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:6px;">Save Sale Record</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Sales Ledger</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="salesSearch" class="search-input" placeholder="Filter phone/network..." oninput="renderSalesTable()" />
+            <button class="btn btn-outline btn-sm" onclick="exportSalesCSV()">⬇️ Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Network & Size</th>
+                <th>Recipient</th>
+                <th>Channel</th>
+                <th>Sold (GHS)</th>
+                <th>Cost (GHS)</th>
+                <th>Profit (GHS)</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MOMO WITHDRAWALS -->
+    <div id="tab-withdrawals" class="hidden">
+      <div class="info-box">
+        <strong>How MoMo Profit Withdrawal Works:</strong> When your profit is due, withdraw from your TPL Stores / Paystack payout dashboard into your MoMo wallet and record the payout below to keep your available profit balance accurate.
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📲 Withdraw Profit to MoMo Account</div>
+          <strong style="color:#065f46;" id="withdrawBalanceBadge">Available: GHS 0.00</strong>
+        </div>
+        <form onsubmit="handleAddWithdrawal(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>MoMo Network</label>
+              <select id="wdNetwork" required>
+                <option value="MTN MoMo">MTN MoMo</option>
+                <option value="Telecel Cash">Telecel Cash</option>
+                <option value="AT Money">AT Money</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>MoMo Number</label>
+              <input type="tel" id="wdNumber" placeholder="024XXXXXXX" required />
+            </div>
+            <div class="form-group">
+              <label>Registered Account Name</label>
+              <input type="text" id="wdName" placeholder="e.g. Kwame Mensah" required />
+            </div>
+            <div class="form-group">
+              <label>Amount to Withdraw (GHS)</label>
+              <input type="number" step="0.01" min="1" id="wdAmount" placeholder="0.00" required />
+            </div>
+            <div class="form-group">
+              <label>Transaction / Payout Ref (Optional)</label>
+              <input type="text" id="wdRef" placeholder="e.g. TPL-PAY-88412" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:6px;">Record MoMo Profit Withdrawal</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Withdrawal History</div>
+          <button class="btn btn-outline btn-sm" onclick="exportWithdrawalsCSV()">⬇️ Export Withdrawals CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>MoMo Wallet</th>
+                <th>Account Name</th>
+                <th>Amount (GHS)</th>
+                <th>Reference</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="withdrawalsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LOCKED PRICES & PRIVATE WHOLESALE COSTS -->
+    <div id="tab-costs" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔒 Official TPL Catalog & Your Private Wholesale Costs</div>
+          <span class="lock-badge">Selling Prices & Packages Cannot Be Changed</span>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          All 20 packages and selling prices below are permanently locked to match <strong>https://tplstores.com/store/nabx029</strong>. Enter your private wholesale cost in the editable column so your profit per sale is computed automatically.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Network</th>
+                <th>Package Size (Locked)</th>
+                <th>Selling Price (Locked)</th>
+                <th>Your Cost Price (GHS)</th>
+                <th>Profit / Unit</th>
+              </tr>
+            </thead>
+            <tbody id="costsAdminBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: WHATSAPP MARKETING -->
+    <div id="tab-marketing" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📣 Daily WhatsApp Status & Group Promo Generator</div>
+          <button class="btn btn-primary btn-sm" onclick="copyPromoText()">📋 Copy Promo Text</button>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          Generated automatically from your locked TPL Store link and exact package prices.
+        </p>
+        <div class="form-group">
+          <textarea id="promoTextArea" rows="16" style="width:100%; font-family:monospace; font-size:13px;" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SETTINGS & BACKUP -->
+    <div id="tab-settings" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⚙️ WhatsApp, MoMo & Security Settings</div>
+          <span class="lock-badge">Store Name & TPL URL Locked</span>
+        </div>
+        <form onsubmit="handleSaveSettings(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Store Name (Locked)</label>
+              <input type="text" value="Seeket stores" readonly />
+            </div>
+            <div class="form-group">
+              <label>TPL Store Link (Locked)</label>
+              <input type="url" value="https://tplstores.com/store/nabx029" readonly />
+            </div>
+            <div class="form-group">
+              <label>Support WhatsApp Number (with 233)</label>
+              <input type="text" id="setWhatsapp" placeholder="e.g. 233241234567" required />
+            </div>
+            <div class="form-group">
+              <label>Default MoMo Payout Network</label>
+              <select id="setMomoNet">
+                <option value="MTN MoMo">MTN MoMo</option>
+                <option value="Telecel Cash">Telecel Cash</option>
+                <option value="AT Money">AT Money</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Default MoMo Number</label>
+              <input type="tel" id="setMomoNum" placeholder="e.g. 0241234567" />
+            </div>
+            <div class="form-group">
+              <label>Default MoMo Account Name</label>
+              <input type="text" id="setMomoName" placeholder="e.g. Your Full Name" />
+            </div>
+            <div class="form-group">
+              <label>Agent Dashboard PIN (4+ digits)</label>
+              <input type="password" id="setPin" minlength="4" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">Save Settings</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">💾 Backup & Restore Sales/Withdrawal Records</div>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          Download your sales ledger and MoMo withdrawal records anytime. Restoring a backup never alters the locked TPL prices or store link.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick
